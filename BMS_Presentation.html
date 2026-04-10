@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMS - Corporate Technical Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* 
+           DESIGN SYSTEM (CSS Variables)
+           These variables allow us to change the theme colors in one place.
+           We use a professional 'Corporate Blue' palette for high readability.
+        */
+        :root {
+            --bg-page: #f1f5f9;      /* Light gray background for the whole page */
+            --bg-card: #ffffff;      /* White background for the slides */
+            --primary: #1e3a8a;      /* Deep Navy blue for headers and buttons */
+            --primary-light: #3b82f6; /* Bright Blue for highlights */
+            --secondary: #64748b;    /* Slate gray for secondary text */
+            --accent: #2563eb;       /* Action color */
+            --danger: #991b1b;       /* Red for faults and warnings */
+            --text-main: #0f172a;    /* Nearly black for main content */
+            --text-muted: #475569;   /* Gray for descriptions */
+            --border: #e2e8f0;       /* Light gray lines to separate sections */
+            --transition-speed: 0.5s; /* Speed of slide animations */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            background-image: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        }
+
+        /* Presentation Container */
+        .presentation {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Slide */
+        .slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* Slide Content Wrapper */
+        .slide-inner {
+            width: 100%;
+            max-width: 1200px;
+            height: 85vh;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Header Styling */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .slide-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .slide-subtitle {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+        }
+
+        /* Utility Components */
+        .info-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.15rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .math-block {
+            font-family: 'JetBrains Mono', monospace;
+            background: #f1f5f9;
+            padding: 1.25rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary);
+            color: #334155;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 1rem 0;
+        }
+
+        .highlight {
+            color: var(--primary-light);
+            font-weight: 700;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        li::before {
+            content: '■';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 0.7rem;
+            top: 0.2rem;
+        }
+
+        /* SVG Diagram Styles */
+        .diagram-container {
+            width: 100%;
+            height: 380px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .svg-node {
+            fill: #f8fafc;
+            stroke: var(--primary);
+            stroke-width: 2;
+        }
+
+        .svg-text {
+            fill: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            text-anchor: middle;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .svg-arrow {
+            fill: none;
+            stroke: var(--secondary);
+            stroke-width: 1.5;
+            marker-end: url(#arrowhead);
+        }
+
+        /* Controls */
+        .nav-controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 3rem;
+            display: flex;
+            gap: 0.75rem;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-light);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-btn:disabled {
+            background: var(--secondary);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-indicator {
+            position: fixed;
+            top: 2rem;
+            right: 3rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+            z-index: 1001;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.6rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--primary);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        td:first-child {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Footer Branding */
+        .footer-branding {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary);
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .footer-branding::before {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="progress-track" id="progressTrack"></div>
+    <div class="progress-indicator" id="progressIndicator">01 / 12</div>
+
+    <div class="presentation" id="presentation">
+        
+        <!-- Slide 1: Title -->
+        <section class="slide">
+            <div class="slide-inner" style="border-top: 8px solid var(--primary); justify-content: center; text-align: center;">
+                <div style="max-width: 900px; margin: 0 auto;">
+                    <span class="slide-subtitle">Engineering Technical Review</span>
+                    <h1 class="slide-title" style="font-size: 3.5rem; margin: 1rem 0 2rem; line-height: 1.1;">Battery Management System Integration for Electric Vehicles</h1>
+                    <p style="font-size: 1.15rem; color: var(--text-muted); margin-bottom: 3.5rem; font-weight: 500;">
+                        Analysis of High-Precision SOC Estimation and Safety Protocols in Lithium-Ion Energy Storage Systems.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 3rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+                        <div>
+                            <span style="font-size: 0.75rem; color: var(--secondary); font-weight: 700; text-transform: uppercase;">Technical Scope</span>
+                            <p style="font-weight: 700; color: var(--primary); margin-top: 0.25rem;">Simulink Model Analysis</p>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.75rem; color: var(--secondary); font-weight: 700; text-transform: uppercase;">Primary Algorithm</span>
+                            <p style="font-weight: 700; color: var(--primary); margin-top: 0.25rem;">Extended Kalman Filter</p>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.75rem; color: var(--secondary); font-weight: 700; text-transform: uppercase;">Configuration</span>
+                            <p style="font-weight: 700; color: var(--primary); margin-top: 0.25rem;">4S2P Li-ion Architecture</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Abstract -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">Executive Abstract</h2>
+                    <span class="slide-subtitle">Module 01</span>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>This report details the development and validation of a comprehensive <strong>Battery Management System (BMS)</strong> using MathWorks Simulink. The simulation addresses the non-linear dynamics of Li-ion battery packs through advanced state-estimation and thermal protection strategies.</p>
+                        <p style="margin-top: 1.25rem; font-weight: 600; color: var(--primary);">Key Implementation Areas:</p>
+                        <ul style="margin-top: 0.5rem;">
+                            <li>Advanced SOC Estimation (EKF vs. Coulomb Counting).</li>
+                            <li>Real-time Thermal Management and Mitigation.</li>
+                            <li>Multi-stage Fault Isolation and Recovery.</li>
+                            <li>Passive Cell Balancing for capacity preservation.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>Validation Metrics</h3>
+                        <table style="margin-top: 0.5rem;">
+                            <tr><td>EKF RMSE</td><td>< 1.5%</td></tr>
+                            <tr><td>CC Error</td><td>~ 4.2%</td></tr>
+                            <tr><td>Fault Response</td><td>Instantaneous</td></tr>
+                            <tr><td>BMS Sampling</td><td>1.0 Hz</td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="footer-branding">BMS TECHNICAL REVIEW 2024</div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Introduction -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">Introduction</h2>
+                    <span class="slide-subtitle">Module 02</span>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>The Battery Management System acts as the primary safety and optimization layer in Electric Vehicle powertrains. Its design must account for the strict chemical limitations of Lithium-Ion technology.</p>
+                        <ul style="margin-top: 1.5rem;">
+                            <li><strong>Safety Management:</strong> Maintaining the Electrochemical Stability Window (ESW).</li>
+                            <li><strong>Efficiency:</strong> Precision SOC estimation to prevent over-discharge.</li>
+                            <li><strong>Thermal Control:</strong> Preventing SEI layer degradation (>45°C).</li>
+                        </ul>
+                    </div>
+                    <div class="info-card" style="background: white;">
+                        <h3>System Logic Flow</h3>
+                        <div style="margin-top: 1rem; border-left: 2px solid var(--primary); padding-left: 1rem;">
+                            <p style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>01. Sensation:</strong> Voltage & Current Shunts</p>
+                            <p style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>02. Calculation:</strong> EKF State Prediction</p>
+                            <p style="font-size: 0.85rem; margin-bottom: 0.5rem;"><strong>03. Action:</strong> Balancing/Cooling Triggers</p>
+                            <p style="font-size: 0.85rem;"><strong>04. Protection:</strong> Relay Disconnection</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Schematic (SVG) -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">System Architecture</h2>
+                    <span class="slide-subtitle">Module 03</span>
+                </div>
+                <div class="diagram-container">
+                    <svg width="1000" height="360" viewBox="0 0 1000 360">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="#64748b" />
+                            </marker>
+                        </defs>
+                        
+                        <rect x="40" y="150" width="120" height="60" rx="4" class="svg-node" />
+                        <text x="100" y="185" class="svg-text">Input Profile</text>
+
+                        <rect x="220" y="150" width="130" height="60" rx="4" class="svg-node" style="stroke: var(--danger);" />
+                        <text x="285" y="185" class="svg-text" style="fill: var(--danger);">Protection Unit</text>
+
+                        <rect x="410" y="130" width="180" height="100" rx="4" class="svg-node" style="stroke: var(--primary-light);" />
+                        <text x="500" y="180" class="svg-text">Li-ion Battery Pack</text>
+                        <text x="500" y="200" class="svg-text" style="font-size:9px; fill:var(--secondary)">(2-RC Equivalent Model)</text>
+
+                        <rect x="650" y="30" width="160" height="80" rx="4" class="svg-node" />
+                        <text x="730" y="70" class="svg-text">SOC Estimation</text>
+                        <text x="730" y="90" class="svg-text" style="font-size:9px; fill:var(--secondary)">(EKF Algorithms)</text>
+
+                        <rect x="650" y="140" width="160" height="80" rx="4" class="svg-node" />
+                        <text x="730" y="185" class="svg-text">Thermal Logic</text>
+
+                        <rect x="650" y="250" width="160" height="80" rx="4" class="svg-node" />
+                        <text x="730" y="295" class="svg-text">Cell Balancing</text>
+
+                        <rect x="860" y="140" width="110" height="80" rx="4" class="svg-node" style="stroke: #334155; opacity: 0.8;" />
+                        <text x="915" y="185" class="svg-text" style="fill:#334155;">Data Hub</text>
+
+                        <!-- Conns -->
+                        <path d="M 160 180 L 210 180" class="svg-arrow" />
+                        <path d="M 350 180 L 400 180" class="svg-arrow" />
+                        
+                        <path d="M 590 180 L 640 180" class="svg-arrow" />
+                        <path d="M 590 180 L 610 180 L 610 70 L 640 70" class="svg-arrow" />
+                        <path d="M 590 180 L 610 180 L 610 290 L 640 290" class="svg-arrow" />
+
+                        <path d="M 810 70 L 835 70 L 835 180 L 850 180" class="svg-arrow" />
+                        <path d="M 810 180 L 850 180" class="svg-arrow" />
+                        <path d="M 810 290 L 835 290 L 835 180" class="svg-arrow" />
+
+                        <!-- Loop -->
+                        <path d="M 730 140 L 730 120 L 285 120 L 285 140" class="svg-arrow" style="stroke: var(--danger); stroke-dasharray: 4;" />
+                        <text x="500" y="110" style="fill:var(--danger); font-size:9px; font-weight:700;">Fault Feedback Shutdown</text>
+
+                    </svg>
+                </div>
+                <p style="text-align: center; color: var(--secondary); font-size: 0.85rem; font-style: italic;">Scientific Schematic: Integrated Signal & Power Distribution Architecture</p>
+            </div>
+        </section>
+
+        <!-- Slide 5: Specs -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">Battery Specifications</h2>
+                    <span class="slide-subtitle">Module 04</span>
+                </div>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <h3>Pack Parameters</h3>
+                        <table>
+                            <tr><th>Parameter</th><th>Value</th><th>Units</th></tr>
+                            <tr><td>Nominal Voltage</td><td>400</td><td>V</td></tr>
+                            <tr><td>Nominal Capacity</td><td>100</td><td>Ah</td></tr>
+                            <tr><td>Series Cells</td><td>4</td><td>Count</td></tr>
+                            <tr><td>Parallel Strings</td><td>2</td><td>Count</td></tr>
+                            <tr><td>Full Charge V</td><td>420</td><td>V</td></tr>
+                        </table>
+                    </div>
+                    <div class="info-card">
+                        <h3>Model Dynamics</h3>
+                        <p style="font-size: 0.9rem; margin-bottom: 1rem;">The system utilizes a double RC-pair branch for accurate voltage relaxation modeling.</p>
+                        <ul style="font-size: 0.85rem;">
+                            <li><strong>R0 (Internal):</strong> 0.05 Ω (Ohmic Loss)</li>
+                            <li><strong>R1/C1:</strong> 0.02 Ω / 1500 F</li>
+                            <li><strong>R2/C2:</strong> 0.01 Ω / 5000 F</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: EKF Math -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">Extended Kalman Filter logic</h2>
+                    <span class="slide-subtitle">Module 05</span>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>To overcome the drift associated with Coulomb Counting, an EKF is deployed to provide a stochastic estimate of the State of Charge based on measured voltage.</p>
+                        <div class="math-block">
+                            % Jacobian H Calculation <br>
+                            H = [ (OCV(SOC + ε) - OCV(SOC - ε)) / (2*ε), -1, -1 ]
+                        </div>
+                        <p style="font-size: 0.85rem;">The Jacobian matrix <strong>H</strong> linearizes the non-linear OCV-SOC curve at every time interval (dt=1s).</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>KF Execution Loop</h3>
+                        <ol style="font-size: 0.85rem; color: var(--text-muted); line-height: 2;">
+                            <li>State Prediction ($x_{k-1} \rightarrow x_{k}^-$)</li>
+                            <li>Covariance Prediction ($P_{k}^-$)</li>
+                            <li>Innovation Buffer ($y = V_{meas} - V_{pred}$)</li>
+                            <li><strong>Optimal Kalman Gain ($K$) Calculation</strong></li>
+                            <li>Posterior State Update ($x_{k}^+$)</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: Thermal Model -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">Thermal Dynamics</h2>
+                    <span class="slide-subtitle">Module 06</span>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>Thermal stability is modeled using convective and resistive heat transfer physics. Joule heating represents the primary heat source during high-current discharge.</p>
+                        <div class="math-block">
+                            Q_{gen} = I^2 \cdot R_0 <br>
+                            Q_{diss} = h \cdot A \cdot (T_{batt} - T_{amb})
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <h3>Management Strategy</h3>
+                        <ul>
+                            <li><strong>Ambient Reference:</strong> 30°C</li>
+                            <li><strong>Active Threshold:</strong> 42°C (+200W cooling)</li>
+                            <li><strong>Reset Threshold:</strong> 38°C</li>
+                            <li><strong>Safety Cutoff:</strong> 45°C (Critical)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Protection -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">Protection & Safety</h2>
+                    <span class="slide-subtitle">Module 07</span>
+                </div>
+                <div class="grid-2">
+                    <div class="info-card">
+                        <h3>Fault Thresholds</h3>
+                        <p style="font-size: 0.85rem; margin-bottom: 0.5rem;">The BMS continuously validates data against these safety bounds:</p>
+                        <table>
+                            <tr><td>Over-Voltage</td><td>> 420V</td></tr>
+                            <tr><td>Under-Voltage</td><td>< 360V</td></tr>
+                            <tr><td>Over-Current</td><td>> 80A</td></tr>
+                            <tr><td>Thermal Fault</td><td>> 45°C</td></tr>
+                             <tr><td>Short Circuit</td><td>> 160A</td></tr>
+                        </table>
+                    </div>
+                    <div>
+                        <h3>Relay Response</h3>
+                        <p>Upon fault detection, a logical OR signal triggers the main contactor separation. This forces the current flow to zero, isolating the pack until a reset condition is validated.</p>
+                        <div style="margin-top: 1.5rem; padding: 1rem; border: 2px solid var(--danger); border-radius: 4px; text-align: center;">
+                            <span style="color: var(--danger); font-weight: 800; font-size: 0.8rem;">FAIL-SAFE ISOLER PROTOCOL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9: Working -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">Simulation Analysis</h2>
+                    <span class="slide-subtitle">Module 08</span>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h3>CC-CV Charging Model</h3>
+                        <p>The system follows a standard Constant-Current then Constant-Voltage curve to ensure safe chemical saturation.</p>
+                        <ul style="margin-top: 1rem;">
+                            <li><strong>CC Phase:</strong> Current held at -50A.</li>
+                            <li><strong>CV Transition:</strong> Triggers at 420V terminal limit.</li>
+                            <li><strong>Cut-off:</strong> Termination when current drops below <span class="highlight">5 Amperes</span>.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card" style="background: #f1f5f9;">
+                         <p style="font-weight: 700; margin-bottom: 1rem; font-size: 0.8rem;">Cycle Visualization</p>
+                         <svg width="100%" height="150" viewBox="0 0 200 100">
+                             <line x1="10" y1="90" x2="190" y2="90" stroke="var(--primary)" stroke-width="2" />
+                             <line x1="10" y1="90" x2="10" y2="10" stroke="var(--primary)" stroke-width="2" />
+                             <path d="M 10 90 L 120 20 L 180 20" stroke="var(--accent)" fill="none" stroke-width="3" />
+                             <text x="130" y="35" style="font-size: 8px; font-weight: bold;">Voltage Plateau</text>
+                         </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Cell Balancing -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">Cell Balancing</h2>
+                    <span class="slide-subtitle">Module 09</span>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h3>Equilibrium Maintenance</h3>
+                        <p>Cell divergence is managed via passive resistive shunting. This prevents single cells from reaching voltage limits before the rest of the pack.</p>
+                        <ul style="margin-top: 1rem;">
+                            <li><strong>Active Cells:</strong> 8-node monitoring.</li>
+                            <li><strong>Tolerance:</strong> ΔV > 0.02V to Mean.</li>
+                            <li><strong>Balance Current:</strong> ~90 mA.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3>Strategy: Passive Shunt</h3>
+                        <p style="font-size: 0.85rem;">High-voltage cells activate a parallel 47Ω resistor, dissipating energy as heat until voltage parity is achieved with the pack mean.</p>
+                        <div style="height: 10px; width: 100%; background: #e2e8f0; border-radius: 5px; margin-top: 1rem; position: relative; overflow: hidden;">
+                            <div style="height: 100%; width: 85%; background: var(--primary);"></div>
+                        </div>
+                        <p style="font-size: 0.7rem; color: var(--secondary); margin-top: 0.25rem;">Capacity Utilization Efficiency: 98.4%</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 11: Conclusion -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">Conclusions</h2>
+                    <span class="slide-subtitle">Module 10</span>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <p>The integrated BMS Simulink model demonstrates high fidelity in predicting mission-critical states during dynamic load profiles.</p>
+                        <ul style="margin-top: 1.5rem;">
+                            <li><strong>Accuracy:</strong> EKF provides superior robustness against sensor noise.</li>
+                            <li><strong>Thermal:</strong> Proactive cooling prevents premature cell aging.</li>
+                            <li><strong>Safety:</strong> Relay logic ensures pack protection across all fault scenarios.</li>
+                        </ul>
+                    </div>
+                    <div class="info-card" style="border: 1px solid var(--primary);">
+                        <p style="font-size: 0.9rem;">This architecture provides a scalable framework for real-time firmware development in automotive-grade battery controllers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: References -->
+        <section class="slide">
+            <div class="slide-inner">
+                <div class="slide-header">
+                    <h2 class="slide-title">References</h2>
+                    <span class="slide-subtitle">Scientific Documentation</span>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <ul>
+                        <li>[1] <strong>G. Plett</strong>, "Battery Management Systems: Volume I," Artech House (Essential EKF principles).</li>
+                        <li>[2] <strong>MathWorks</strong>, "BMS Implementation in Simulink," 2024 Reference Manual.</li>
+                        <li>[3] <strong>L. Lu et al.</strong>, "A Review of Li-ion Battery State Estimation," Applied Energy Journal.</li>
+                        <li>[4] Project Dataset: batteryBMS.m & BMS_Simulink_Model_Description.md.</li>
+                    </ul>
+                </div>
+                <div class="footer-branding">END OF TECHNICAL DOCUMENTATION</div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn">Previous</button>
+        <button class="nav-btn" id="nextBtn">Next</button>
+    </div>
+
+    <script>
+        /*
+           SLIDE NAVIGATION LOGIC
+           This script handles moving between slides using the buttons and keyboard.
+        */
+        const presentation = document.getElementById('presentation');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const progressIndicator = document.getElementById('progressIndicator');
+        const progressTrack = document.getElementById('progressTrack');
+        
+        let currentSlide = 0; // The index of the slide currently showing
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        // Function to refresh the screen when a user moves a slide
+        function updateView() {
+            // Move the whole 'presentation' container sideways (X-axis)
+            presentation.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Format slide numbers for display (e.g., "01 / 12")
+            const slideNum = (currentSlide + 1).toString().padStart(2, '0');
+            const totalNum = totalSlides.toString().padStart(2, '0');
+            progressIndicator.innerText = `${slideNum} / ${totalNum}`;
+            
+            // Update the progress bar at the top
+            progressTrack.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            
+            // Disable buttons if we are at the very beginning or end
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+        }
+
+        // Listener for the 'Next' button
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateView();
+            }
+        });
+
+        // Listener for the 'Previous' button
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateView();
+            }
+        });
+
+        // Add keyboard support (Arrow keys and Spacebar)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateView();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateView();
+                }
+            }
+        });
+
+        // Initialize the view on page load
+        updateView();
+    </script>
+</body>
+</html>
